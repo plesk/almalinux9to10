@@ -137,12 +137,12 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.LeappInstallation(
                     self._elevate_almalinux_rpm_url,
                     [
-                        "leapp-0.20.0-2.el9",
-                        "leapp-data-almalinux-0.11-10.el9.20251222",
-                        "leapp-deps-0.20.0-2.el9",
-                        "leapp-upgrade-el9toel10-0.24.0-1.el9.elevate.5",
-                        "leapp-upgrade-el9toel10-deps-0.24.0-1.el9.elevate.5",
-                        "python3-leapp-0.20.0-2.el9",
+                        "leapp-0.21.0-3.el9",
+                        "leapp-data-almalinux-0.14-3.el9.20260729",
+                        "leapp-deps-0.21.0-3.el9",
+                        "leapp-upgrade-el9toel10-0.25.0-2.el9.elevate.2",
+                        "leapp-upgrade-el9toel10-deps-0.25.0-2.el9.elevate.2",
+                        "python3-leapp-0.21.0-3.el9",
                     ],
                     remove_logs_on_finish=self.remove_leapp_logs
                 ),

@@ -108,6 +108,7 @@ class UpdateModernMariadb(RemoveReplacePackages):
                 repofile,
                 do_adapt_repository=partial(get_adapted_repository, keep_id=False),
                 distro="almalinux", source_major_version="9", target_major_version="10",
+                leapp_conf_format_version=leapp_configs.LEAPP_CONF_FORMAT_VERSION_DISTRO_TARGETS,
             )
 
         return super()._prepare_action()
