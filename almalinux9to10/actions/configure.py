@@ -149,6 +149,7 @@ class LeappReposConfiguration(action.ActiveAction):
                 distro="almalinux",
                 source_major_version="9",
                 target_major_version="10",
+                leapp_conf_format_version=leapp_configs.LEAPP_CONF_FORMAT_VERSION_DISTRO_TARGETS,
             )
 
         return action.ActionResult()
