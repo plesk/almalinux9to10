@@ -160,11 +160,11 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.RepairPleskInstallation(),  # Executed at the finish phase only
                 common_actions.RevertChangesInGrub(),
                 custom_actions.RemoveOldPostgresRepoDefs(self._leapp_vendors_postgres_repo),
-                custom_actions.PrepareLeappConfigurationBackup(),
+                common_actions.PrepareLeappConfigurationBackup(),
                 custom_actions.RemoveOldMigratorThirdparty(),
-                custom_actions.FetchKernelCareGPGKey(),
-                custom_actions.FetchPleskGPGKey(),
-                custom_actions.FetchImunifyGPGKey(),
+                common_actions.FetchKernelCareGPGKey(),
+                common_actions.FetchPleskGPGKey(),
+                common_actions.FetchImunifyGPGKey(),
                 custom_actions.ProvidePleskGPGKeyFile(),
                 custom_actions.PleskMainRepoTemporary(),
                 custom_actions.FetchEpelGPGKeyForTarget(),
@@ -185,10 +185,10 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.UninstallExtension("tuxcare-php"),
                 common_actions.PreserveMariadbConfig(),
                 common_actions.SubstituteSshPermitRootLoginConfigured(),
-                custom_actions.UseSystemResolveForLeappContainer(),
+                common_actions.UseSystemResolveForLeappContainer(),
             ],
             "Handle plesk related services": [
-                custom_actions.PostStartProftpd(),
+                common_actions.PostStartProftpd(),
                 common_actions.DisablePleskRelatedServicesDuringUpgrade(),
                 common_actions.DisableServiceDuringUpgrade("mailman.service"),
                 common_actions.HandlePleskFirewallService(),
@@ -197,10 +197,10 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.RemovePleskComponents(
                     ["webalizer"], options.state_dir, "rm webalizer component",
                 ),
-                custom_actions.FixOsVendorPhpFpmConfiguration(),
+                common_actions.FixOsVendorPhpFpmConfiguration(),
                 common_actions.RebundleRubyApplications(),
-                custom_actions.ReinstallPhpmyadminPleskComponents(),
-                custom_actions.ReinstallRoundcubePleskComponents(),
+                common_actions.ReinstallPhpmyadminPleskComponents(),
+                common_actions.ReinstallRoundcubePleskComponents(),
                 custom_actions.ReinstallConflictPackages(options.state_dir),
                 custom_actions.ReinstallPerlCpanModules(options.state_dir),
                 common_actions.DisableSuspiciousKernelModules(),
@@ -267,7 +267,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                     conf_file="/etc/my.cnf",
                 ),
                 custom_actions.UpdateModernMariadb(),
-                custom_actions.AddMysqlConnector(),
+                common_actions.AddMysqlConnector(),
             ],
             "Repositories handling": [
                 custom_actions.SetRPMCryptoPolicy(self._sha1_only_packages, "LEGACY"),
@@ -327,7 +327,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         if self.fix_deprecated_if_scripts:
             actions_map = util.merge_dicts_of_lists(actions_map, {
                 "Prepare configurations": [
-                    custom_actions.FixDeprecatedIFScripts(),
+                    common_actions.FixDeprecatedIFScripts(),
                 ]
             })
 
@@ -393,20 +393,20 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             common_actions.AssertMinPhpVersionUsedByCron(FIRST_SUPPORTED_BY_ALMA_10_PHP_VERSION),
             common_actions.AssertOsVendorPhpUsedByWebsites(FIRST_SUPPORTED_BY_ALMA_10_PHP_VERSION),
             common_actions.AssertGrub2Installed(),
-            custom_actions.AssertNoMoreThenOneKernelNamedNIC(),
+            common_actions.AssertNoMoreThenOneKernelNamedNIC(),
             custom_actions.AssertRedHatKernelInstalled(),
             custom_actions.AssertCgroupsV2Enabled(),
             custom_actions.AssertEpelRepositoryAvailable(),
             custom_actions.AssertNoPackageExcludes(),
             custom_actions.AssertEnoughMemoryForLeapp(LEAPP_REQUIRED_MEMORY),
             custom_actions.AssertXfsFilesystemsSupported(),
-            custom_actions.AssertLastInstalledKernelInUse(),
+            common_actions.AssertLastInstalledKernelInUse(),
             common_actions.AssertLocalRepositoryNotPresent(file_list = [
                     file for file in files.find_files_case_insensitive("/etc/yum.repos.d", "*.repo")
                     if os.path.basename(file) != "AlmaLinux-Media.repo"
                  ]),
             common_actions.AssertIPRepositoryNotPresent(),
-            custom_actions.CheckNMUnreachableDevices(),
+            common_actions.CheckNMUnreachableDevices(),
             common_actions.AssertNoRepositoryDuplicates(),
             common_actions.AssertPackageIsNotInstalled("plesk-php71",
                                                        "PHP-7.1 is not supported"),
@@ -416,7 +416,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                                                        "PHP-7.3 is not supported"),
             common_actions.AssertPackageIsNotInstalled("psa-qmail",
                                                        "QMail is not supported on AlmaLinux 10 - consider switching to Postfix before conversion"),
-            custom_actions.AssertStatsToolNotUsed('webalizer'),
+            common_actions.AssertStatsToolNotUsed('webalizer'),
             common_actions.AssertConfigurationConflictsResolved(["/etc/my.cnf"]),
             custom_actions.AssertMysqlCommunityNotInstalled(),
             custom_actions.AssertMariadbRepoAvailable(),
@@ -426,11 +426,11 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             ),
             custom_actions.AssertModernPostgresRepositoryFilePresent(),
             common_actions.AssertNotInContainer(),
-            custom_actions.AssertPackagesUpToDate(),
+            common_actions.AssertPackagesUpToDate(),
             custom_actions.AssertNoOutdatedLetsEncryptExtRepository(),
-            custom_actions.AssertPleskRepositoriesNotNoneLink(),
+            common_actions.AssertPleskRepositoriesNotNoneLink(),
             common_actions.AssertNoAbsoluteLinksInRoot(),
-            custom_actions.CheckSourcePointsToArchiveURL(),
+            common_actions.CheckSourcePointsToArchiveURL(),
             common_actions.AssertNoMoreThenOneKernelDevelInstalled(),
             common_actions.AssertEnoughRamForAmavis(ALMALINUX10_AMAVIS_REQUIRED_RAM, self.amavis_upgrade_allowed),
             common_actions.AssertSshPermitRootLoginConfigured(skip_known_substitudes=True),
@@ -447,7 +447,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         ]
 
         if not self.fix_deprecated_if_scripts:
-            checks.append(custom_actions.CheckDeprecatedIFScripts())
+            checks.append(common_actions.CheckDeprecatedIFScripts())
         if not self.migrate_network_config:
             checks.append(custom_actions.AssertNoLegacyNetworkConfiguration())
         if not self.upgrade_postgres_allowed:
