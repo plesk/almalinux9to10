@@ -327,7 +327,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         if self.fix_deprecated_if_scripts:
             actions_map = util.merge_dicts_of_lists(actions_map, {
                 "Prepare configurations": [
-                    custom_actions.FixDeprecatedIFScripts(),
+                    common_actions.FixDeprecatedIFScripts(),
                 ]
             })
 
@@ -406,7 +406,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                     if os.path.basename(file) != "AlmaLinux-Media.repo"
                  ]),
             common_actions.AssertIPRepositoryNotPresent(),
-            custom_actions.CheckNMUnreachableDevices(),
+            common_actions.CheckNMUnreachableDevices(),
             common_actions.AssertNoRepositoryDuplicates(),
             common_actions.AssertPackageIsNotInstalled("plesk-php71",
                                                        "PHP-7.1 is not supported"),
@@ -447,7 +447,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         ]
 
         if not self.fix_deprecated_if_scripts:
-            checks.append(custom_actions.CheckDeprecatedIFScripts())
+            checks.append(common_actions.CheckDeprecatedIFScripts())
         if not self.migrate_network_config:
             checks.append(custom_actions.AssertNoLegacyNetworkConfiguration())
         if not self.upgrade_postgres_allowed:
