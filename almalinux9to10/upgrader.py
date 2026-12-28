@@ -421,7 +421,10 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             common_actions.AssertStatsToolNotUsed('webalizer'),
             common_actions.AssertConfigurationConflictsResolved(["/etc/my.cnf"]),
             custom_actions.AssertMysqlCommunityNotInstalled(),
-            custom_actions.AssertMariadbRepoAvailable(),
+            common_actions.AssertMariadbRepoAvailable(
+                custom_actions.MARIADB_VERSION_ON_ALMA,
+                custom_actions.KNOWN_MARIADB_REPO_FILES,
+            ),
             common_actions.AssertMariadbRepoEnabled(
                 custom_actions.MARIADB_VERSION_ON_ALMA,
                 custom_actions.KNOWN_MARIADB_REPO_FILES,
