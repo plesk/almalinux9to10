@@ -416,7 +416,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                                                        "PHP-7.3 is not supported"),
             common_actions.AssertPackageIsNotInstalled("psa-qmail",
                                                        "QMail is not supported on AlmaLinux 10 - consider switching to Postfix before conversion"),
-            custom_actions.AssertStatsToolNotUsed('webalizer'),
+            common_actions.AssertStatsToolNotUsed('webalizer'),
             common_actions.AssertConfigurationConflictsResolved(["/etc/my.cnf"]),
             custom_actions.AssertMysqlCommunityNotInstalled(),
             custom_actions.AssertMariadbRepoAvailable(),
