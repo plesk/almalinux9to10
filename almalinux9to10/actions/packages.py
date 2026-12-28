@@ -30,42 +30,6 @@ class PostEnableRepos(action.ActiveAction):
         return action.ActionResult()
 
 
-class RemovingPleskConflictPackages(action.ActiveAction):
-    conflict_pkgs: typing.List[str]
-
-    def __init__(self) -> None:
-        self.name = "remove plesk conflict packages"
-        self.conflict_pkgs = [
-            "GeoIP",
-        ]
-
-    def _prepare_action(self) -> action.ActionResult:
-        packages.remove_packages(rpm.filter_installed_packages(self.conflict_pkgs))
-        return action.ActionResult()
-
-    def _post_action(self) -> action.ActionResult:
-        return action.ActionResult()
-
-    def _revert_action(self) -> action.ActionResult:
-        # Only the installed packages were removed by _prepare_action, and some of
-        # the conflicting packages are not provided by the target OS repositories
-        # at all, so reinstalling the whole list unconditionally fails the revert.
-        available = [pkg for pkg in self.conflict_pkgs if rpm.is_package_available(pkg)]
-        for pkg in self.conflict_pkgs:
-            if pkg not in available:
-                log.warn(f"Package {pkg!r} is not available in the repositories, skip reinstalling it on revert")
-
-        if available:
-            packages.install_packages(available)
-        return action.ActionResult()
-
-    def estimate_prepare_time(self) -> int:
-        return 2
-
-    def estimate_revert_time(self) -> int:
-        return 10
-
-
 class RemovePleskOutdatedPackages(action.ActiveAction):
     outdated_pkgs: typing.List[str]
 

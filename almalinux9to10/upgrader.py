@@ -227,7 +227,9 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 custom_actions.FixPostfixDatabaseType(),
             ],
             "Remove conflicting packages": [
-                custom_actions.RemovingPleskConflictPackages(),
+                common_actions.RemovingPleskConflictPackages([
+                    "GeoIP",
+                ]),
                 custom_actions.RemovePleskOutdatedPackages(),
             ],
             "Update databases": [
