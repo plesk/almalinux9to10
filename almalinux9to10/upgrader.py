@@ -188,7 +188,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.UseSystemResolveForLeappContainer(),
             ],
             "Handle plesk related services": [
-                custom_actions.PostStartProftpd(),
+                common_actions.PostStartProftpd(),
                 common_actions.DisablePleskRelatedServicesDuringUpgrade(),
                 common_actions.DisableServiceDuringUpgrade("mailman.service"),
                 common_actions.HandlePleskFirewallService(),
