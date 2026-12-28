@@ -400,7 +400,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             custom_actions.AssertNoPackageExcludes(),
             custom_actions.AssertEnoughMemoryForLeapp(LEAPP_REQUIRED_MEMORY),
             custom_actions.AssertXfsFilesystemsSupported(),
-            custom_actions.AssertLastInstalledKernelInUse(),
+            common_actions.AssertLastInstalledKernelInUse(),
             common_actions.AssertLocalRepositoryNotPresent(file_list = [
                     file for file in files.find_files_case_insensitive("/etc/yum.repos.d", "*.repo")
                     if os.path.basename(file) != "AlmaLinux-Media.repo"
