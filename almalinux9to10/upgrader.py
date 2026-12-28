@@ -202,7 +202,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.ReinstallPhpmyadminPleskComponents(),
                 common_actions.ReinstallRoundcubePleskComponents(),
                 custom_actions.ReinstallConflictPackages(options.state_dir),
-                custom_actions.ReinstallPerlCpanModules(options.state_dir),
+                common_actions.ReinstallPerlCpanModules("almalinux9to10", options.state_dir),
                 common_actions.DisableSuspiciousKernelModules(),
                 common_actions.HandleUpdatedSpamassassinConfig(),
                 common_actions.DisableSelinuxDuringUpgrade(),
@@ -455,7 +455,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         else:
             checks.append(custom_actions.AssertPostgresLocaleMatchesSystemOne())
         if not self.remove_unknown_perl_modules:
-            checks.append(custom_actions.AssertThereIsNoUnknownPerlCpanModules())
+            checks.append(common_actions.AssertThereIsNoUnknownPerlCpanModules("almalinux9to10"))
         if not self.disable_spamassasin_plugins:
             checks.append(common_actions.AssertSpamassassinAdditionalPluginsDisabled())
         if not self.allow_old_script_version and almalinux9to10.config.version:
