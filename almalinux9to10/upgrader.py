@@ -394,7 +394,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             common_actions.AssertOsVendorPhpUsedByWebsites(FIRST_SUPPORTED_BY_ALMA_10_PHP_VERSION),
             common_actions.AssertGrub2Installed(),
             common_actions.AssertNoMoreThenOneKernelNamedNIC(),
-            custom_actions.AssertRedHatKernelInstalled(),
+            common_actions.AssertRedHatKernelInstalled(),
             custom_actions.AssertCgroupsV2Enabled(),
             custom_actions.AssertEpelRepositoryAvailable(),
             custom_actions.AssertNoPackageExcludes(),
