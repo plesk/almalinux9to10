@@ -456,7 +456,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         if not self.migrate_network_config:
             checks.append(custom_actions.AssertNoLegacyNetworkConfiguration())
         if not self.upgrade_postgres_allowed:
-            checks.append(custom_actions.AssertOutdatedPostgresNotInstalled())
+            checks.append(common_actions.AssertOutdatedPostgresNotInstalled(custom_actions.ALMA10_POSTGRES_VERSION))
         else:
             checks.append(custom_actions.AssertPostgresLocaleMatchesSystemOne())
         if not self.remove_unknown_perl_modules:
