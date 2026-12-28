@@ -280,7 +280,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 # provides the package. Leaving the event in place makes plesk-core
                 # uninstallable, so leapp erases the el9 one as a dependent package and the
                 # removal branch of its %preun scriptlet tries to drop the Plesk databases.
-                custom_actions.DisablePesEventsRemovePackages([
+                common_actions.DisablePesEventsRemovePackages([
                     "libidn",
                     # Declared removed in el10 by the leapp package events, but the
                     # packages do exist for AlmaLinux 10 (mostly in EPEL, which the
