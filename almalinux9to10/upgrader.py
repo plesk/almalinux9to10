@@ -197,7 +197,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
                 common_actions.RemovePleskComponents(
                     ["webalizer"], options.state_dir, "rm webalizer component",
                 ),
-                custom_actions.FixOsVendorPhpFpmConfiguration(),
+                common_actions.FixOsVendorPhpFpmConfiguration(),
                 common_actions.RebundleRubyApplications(),
                 common_actions.ReinstallPhpmyadminPleskComponents(),
                 common_actions.ReinstallRoundcubePleskComponents(),
