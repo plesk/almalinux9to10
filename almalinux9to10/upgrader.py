@@ -44,6 +44,7 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         self.remove_leapp_logs = False
         self.allow_old_script_version = False
         self.skip_space_checks = False
+        self.allow_unavailable_plesk_version = False
 
     def __repr__(self) -> str:
         attrs = ", ".join(f"{k}={getattr(self, k)!r}" for k in (
@@ -385,7 +386,6 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
         REQUIRED_MINUMUM_SPACE_FOR_OVERLAY = max(5 * 1024 * 1024 * 1024, self.leapp_ovl_size * 1024 * 1024)
 
         checks = [
-            common_actions.AssertPleskVersionIsAvailable(),
             # AlmaLinux 10 packages first appeared in Plesk 18.0.71, there is
             # nothing to convert to on older versions.
             common_actions.AssertMinPleskVersion("18.0.71"),
@@ -465,6 +465,8 @@ class AlmaLinux9to10Upgrader(DistUpgrader):
             checks.append(common_actions.AssertSpamassassinAdditionalPluginsDisabled())
         if not self.allow_old_script_version and almalinux9to10.config.version:
             checks.append(common_actions.AssertScriptVersionUpToDate("https://github.com/plesk/almalinux9to10", "almalinux9to10", version.DistupgradeToolVersion(almalinux9to10.config.version)))
+        if not self.allow_unavailable_plesk_version:
+            checks.append(common_actions.AssertPleskVersionIsAvailable())
         if not any(packages.is_package_installed(name) for name in self._sha1_only_packages):
             checks.append(
                 custom_actions.AssertNoOldRPMSignatures(not self.rm_sha1_plesk_packages))
@@ -560,6 +562,9 @@ the log file.
             "--skip-space-checks", action="store_true",
             help=argparse.SUPPRESS,
         )
+        parser.add_argument("--allow-unavailable-plesk-version", action="store_true", dest="allow_unavailable_plesk_version", default=False,
+                            help="Skip the check that the installed Plesk version is published on autoinstall.plesk.com. "
+                                 "Use this to test the conversion with a Testing/in-progress Plesk build.")
         parser.set_defaults(remove_leapp_logs=False)
         options = parser.parse_args(args)
 
@@ -576,6 +581,7 @@ the log file.
         self.migrate_network_config = options.migrate_network_config
         self.allow_unsigned_packages = options.allow_unsigned_packages
         self.skip_space_checks = options.skip_space_checks
+        self.allow_unavailable_plesk_version = options.allow_unavailable_plesk_version
 
 
 class AlmaLinux9to10Factory(DistUpgraderFactory):
